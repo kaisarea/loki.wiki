@@ -39,3 +39,58 @@ Traceback (most recent call last):
     ret = self.cursor.execute(*a, **b)
 ProgrammingError: relation "web2py_session_utility" already exists
 ```
+
+For some reason this seemed to be affecting only the sandbox database (nail_utility and nail_utility_sandbox are separate databases). I have tried deleting the database but there was an error since web2py does not seem to contain the code to actually create the database:
+```python
+Sat Oct 24 18:55:18 2015
+applications/utility/errors/73.225.78.86.2015-10-24.18-55-13.9d09de44-21a5-4441-8912-cc41df6e6854
+Traceback (most recent call last):
+  File "/home/econ/utility/web2py/gluon/restricted.py", line 205, in restricted
+    exec ccode in environment
+  File "/home/econ/utility/web2py/applications/utility/models/__init__.py", line 287, in <module>
+    define_database()
+  File "/home/econ/utility/web2py/applications/utility/models/__init__.py", line 100, in define_database
+    db = SQLDB(database, pool_size=0) # try to experiment with the pool size!!!!!
+  File "/home/econ/utility/web2py/gluon/dal.py", line 6494, in __init__
+    raise RuntimeError, "Failure to connect, tried %d times:\n%s" % (attempts, tb)
+RuntimeError: Failure to connect, tried 5 times:
+Traceback (most recent call last):
+  File "/home/econ/utility/web2py/gluon/dal.py", line 6475, in __init__
+    self._adapter = ADAPTERS[self._dbname](*args)
+  File "/home/econ/utility/web2py/gluon/dal.py", line 2260, in __init__
+    self.pool_connection(connect)
+  File "/home/econ/utility/web2py/gluon/dal.py", line 506, in pool_connection
+    self.connection = f()
+  File "/home/econ/utility/web2py/gluon/dal.py", line 2259, in connect
+    return self.driver.connect(msg,**driver_args)
+  File "/usr/lib/python2.7/dist-packages/psycopg2/__init__.py", line 179, in connect
+    connection_factory=connection_factory, async=async)
+OperationalError: FATAL:  database "nail_utility_sandbox" does not exist
+```
+
+So I created the database and restarted web2py. That alone was not enough. I had to turn on the migration in `/home/econ/loki/models/settings.py` and even then there was so much to rebuild that I was getting errors like these before things finally worked:
+
+```python
+Sat Oct 24 19:04:12 2015
+applications/utility/errors/73.225.78.86.2015-10-24.19-04-12.b89938f1-063e-4f39-abab-01385e788795
+Traceback (most recent call last):
+  File "/home/econ/utility/web2py/gluon/restricted.py", line 205, in restricted
+    exec ccode in environment
+  File "/home/econ/utility/web2py/applications/utility/models/__init__.py", line 287, in <module>
+    define_database()
+  File "/home/econ/utility/web2py/applications/utility/models/__init__.py", line 125, in define_database
+    db.Field('time_assigned', 'datetime'))
+  File "/home/econ/utility/web2py/gluon/dal.py", line 6851, in define_table
+    polymodel=polymodel)
+  File "/home/econ/utility/web2py/gluon/dal.py", line 804, in create_table
+    self.create_sequence_and_triggers(query,table)
+  File "/home/econ/utility/web2py/gluon/dal.py", line 2201, in create_sequence_and_triggers
+    self.execute(query)
+  File "/home/econ/utility/web2py/gluon/dal.py", line 1501, in execute
+    return self.log_execute(*a, **b)
+  File "/home/econ/utility/web2py/gluon/dal.py", line 1495, in log_execute
+    ret = self.cursor.execute(*a, **b)
+ProgrammingError: relation "conditions" does not exist
+```
+
+Only after refreshing the page a couple of times with migration on was everything (all the table schemas recreated) done. One thing to add is that it did not recreate the data which in the case of sandbox is not a big deal but would have to be taken into account when dealing with production data. In such a case using postgres backup tools would clearly be in order.
