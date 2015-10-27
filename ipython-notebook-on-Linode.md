@@ -13,4 +13,15 @@ econ@localhost:~/.ipython$ ls
 extensions  ipython_notebook_config.py  nbextensions  profile_default  profile_nbserver  README
 ```
 
-I attempted to copy over the folder to `/home/kaisar/.ipython/` and that successfully corrected the problem.
+I attempted to copy over the folder to `/home/kaisar/.ipython/` and that successfully corrected the problem. The settings are in `~/.ipython/profile_nbserver/ipython_notebook_config.py`:
+
+```python
+c = get_config()
+c.IPKernelApp.pylab = 'inline'  # if you want plotting support always
+c.NotebookApp.certfile = u'/home/econ/mycert.pem'
+c.NotebookApp.ip = '*' # this allows access from another machine
+c.NotebookApp.open_browser = False # this avoids opening the browser; good for remote access
+c.NotebookApp.password = u'sha1:c559328351f4:99f58ab7396c25f81e161a477ee0ac9a9ecf1ecf'
+# It is a good idea to put it on a known, fixed port
+c.NotebookApp.port = 9999
+```
