@@ -1,4 +1,4 @@
-# Postgres not found, Anaconda, Python, ./shell
+## Postgres not found, Anaconda, Python, ./shell
 At one point I had a problem (October 26th, 2015) with the ./shell. The error message was this:
 ```python 
 DEBUG: connect attempt 2, connection error:
@@ -12,7 +12,7 @@ RuntimeError: postgres is not available
 
 I was quite baffled by it. I tried changing some setting in `models/settings.py` and `models/__init__.py`. For a while I thought it was because I upgraded to a new postgresql v 9.4. But in the end I found that the system was a bit confused about python versions. I have been using anaconda for some data analysis on the Linode and for convenience I have included the path to anaconda in the `.bashrc` file definition of `PATH`. So the standard Python was in fact the Anaconda Python. And it seems this Python not surprisingly is not working well with the web2py system. So I edited the `/home/econ/loki/shell` file to include absolute path to Python and commented out the `PATH` definitions in `/home/econ/.bashrc`
 
-# Broken database tables (web2py and PostgreSQL)
+## Broken database tables (web2py and PostgreSQL)
 There is a bit of a strange relationship between web2py and PostgreSQL. The data lives in postgres but at the same time the web2py seems to contain code that is capable of recreating the records in the database and the table schema. At some point as I was upgrading postgres from 9.2 to 9.4 to take advantage of some JSON functions I ran into some problems with some records existing already. The precise error message was the following:
 
 ```python
