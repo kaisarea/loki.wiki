@@ -2,7 +2,7 @@ This will detail my experiences from data extracts. I extract data in two steps.
 
 ## Image Tagging
 ### Quality Data for the Efficiency Wages Paper
-For this extract I need the action `js log on user leaving` and `submits' because we determined that `finished` action could be the first time bonus `HIT` and we do not need that. Then we will need tags so we can compute the distance. I will need wages too. 
+For this extract I need the action `js log on user leaving` and `submits` because we determined that `finished` action could be the first time bonus `HIT` and we do not need that. Then we will need tags so we can compute the distance. I will need wages too. The earlier SQL and Python was a bit confusing. It was a very strange combination of Python and SQL in a sense that the SQL generated two data files, one for conditions and one for actions. The conditions included more than the conditions of that particular study so part of the Python code contained code to make another SQL query to filter away the redundant conditions.
 
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
