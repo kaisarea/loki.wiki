@@ -23,14 +23,14 @@ frequency. Submit actions are still the ones with lowest frequency but finished 
 second behind, it's in fact the third most common action. I am leaning towards taking the
 submit action as a source of data for work done. Since this is finally not the time when
 I am always sloppy I should construct a query that would help me figure out whether there
-are any unique workerid, assid, hitid combinations with more than one submits. So it looks
-like there is 48 combinations of workerid, hitid, assid that have more than one submit.
+are any unique `workerid`, `assid`, `hitid` combinations with more than one submits. So it looks
+like there is 48 combinations of `workerid`, `hitid`, `assid` that have more than one submit.
 Looks like there really was a server-side mechanism for rejecting letters and this
 apparently made some people to re-write the letters so in 48 case people re-submitted the
 letters, sometimes more than once. In which case I should probably take the last letter
 but also check whether the last submission was actually paid. The problem is we do not
 actually have records of payments so we don't know who got paid and who did not.
-We can take `with prisoner' action as an instance in which people have seen assignment.
+We can take `with prisoner` action as an instance in which people have seen assignment.
 I am also under the impression that `finished' can be used for first time hit but submit
 cannot which would make it an effective way of distinguishing the two. More and more
 I become convinced that the first hit does not include the `with prisoner` action
