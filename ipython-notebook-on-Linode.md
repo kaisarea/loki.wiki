@@ -25,3 +25,5 @@ c.NotebookApp.password = u'sha1:c559328351f4:99f58ab7396c25f81e161a477ee0ac9a9ec
 # It is a good idea to put it on a known, fixed port
 c.NotebookApp.port = 9999
 ```
+
+The notebook can then be accessed from `https://li420-32.members.linode.com:9999/notebooks/loki/data_extracts/Quality.ipynb`
