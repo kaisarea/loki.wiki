@@ -3,6 +3,40 @@ This will detail my experiences from data extracts. I extract data in two steps.
 ## Image Tagging
 
 ## Prisoner
+There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
+When does this action get triggered? I should get into the code and investigate. 
+The `submit` action is the least common and `finished` has different frequency than 
+`submit` leading to the question of what is the difference between them and which 
+one actually signals that the user has in fact sent us the work. `submit` is an action 
+that is triggered from the controller while `finished` does not seem to be triggered 
+from there. The prisoner model code seems to no longer exist in the
+Linode. The `utiliscope` code seems to use the `finished` action when it tries to 
+evaluate whether to award bonus to workers. `log_action()` and `record_action()` are the same 
+functions and `finished` is logged from the `__init__.py`, specifically from the `hit_finished()` function. So it looks like in the case of the prisoner submit means that user has clicked `Send' but
+apparently some check is evaluated on the server side (length of the letter) and if this
+check fails `finished' action is recorded. This does not, however, explain why there are
+more finished actions than submit actions. If anything, given what I saw in the code,
+it should be the other way around. Maybe I can figure something out by making a more
+diagnostic query. I could look at how many unique hitids are associated with every action.
+Interestingly enough, all numbers go down. The accept and display actions have the same
+frequency. Submit actions are still the ones with lowest frequency but finished is no longer
+second behind, it's in fact the third most common action. I am leaning towards taking the
+submit action as a source of data for work done. Since this is finally not the time when
+I am always sloppy I should construct a query that would help me figure out whether there
+are any unique workerid, assid, hitid combinations with more than one submits. So it looks
+like there is 48 combinations of workerid, hitid, assid that have more than one submit.
+Looks like there really was a server-side mechanism for rejecting letters and this
+apparently made some people to re-write the letters so in 48 case people re-submitted the
+letters, sometimes more than once. In which case I should probably take the last letter
+but also check whether the last submission was actually paid. The problem is we do not
+actually have records of payments so we don't know who got paid and who did not.
+We can take `with prisoner' action as an instance in which people have seen assignment.
+I am also under the impression that `finished' can be used for first time hit but submit
+cannot which would make it an effective way of distinguishing the two. More and more
+I become convinced that the first hit does not include the `with prisoner` action
+and does include the `finished` action while the latter HITs include `submit` action
+along with `finished` action.
+
 `yuno.us:/home/econ/loki/data_extracts/prisoner_sentiment.py` contains the post-processing Python code.
 
 Looks like sometimes a `HIT` that is flagged as `HIT` number 5, by my earlier attempt
