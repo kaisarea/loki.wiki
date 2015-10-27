@@ -1,0 +1,1 @@
+This will detail my experiences from data extracts. I extract data in two steps. The first is usually a `SQL` query stored in a file, the second is some sort of `Python` post-processing. I set up an `anaconda` system to do data analysis.
