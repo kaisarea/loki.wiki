@@ -1,6 +1,8 @@
 This will detail my experiences from data extracts. I extract data in two steps. The first is usually a `SQL` query stored in a file, the second is some sort of `Python` post-processing. I set up an `anaconda` system to do data analysis.
 
 ## Image Tagging
+### Quality Data for the Efficiency Wages Paper
+For this extract I need the action `js log on user leaving` and `submits' because we determined that `finished` action could be the first time bonus `HIT` and we do not need that. Then we will need tags so we can compute the distance. I will need wages too. 
 
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
