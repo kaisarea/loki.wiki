@@ -12,9 +12,9 @@ that is triggered from the controller while `finished` does not seem to be trigg
 from there. The prisoner model code seems to no longer exist in the
 Linode. The `utiliscope` code seems to use the `finished` action when it tries to 
 evaluate whether to award bonus to workers. `log_action()` and `record_action()` are the same 
-functions and `finished` is logged from the `__init__.py`, specifically from the `hit_finished()` function. So it looks like in the case of the prisoner submit means that user has clicked `Send' but
+functions and `finished` is logged from the `__init__.py`, specifically from the `hit_finished()` function. So it looks like in the case of the prisoner submit means that user has clicked `Send` but
 apparently some check is evaluated on the server side (length of the letter) and if this
-check fails `finished' action is recorded. This does not, however, explain why there are
+check fails `finished` action is recorded. This does not, however, explain why there are
 more finished actions than submit actions. If anything, given what I saw in the code,
 it should be the other way around. Maybe I can figure something out by making a more
 diagnostic query. I could look at how many unique hitids are associated with every action.
