@@ -77,6 +77,8 @@ There are 3,754 `finished` actions in study 9 that have `other` field empty. The
  A0017268R9SKD8U2Y3F   |                                 
 ```
 
+The above records from the study 9 illustrate some issues with the data. For example, we look up the `first hit` action and notice that under the same `HIT` ID and assignment ID we find the `with pic` action which is associated with worker seeing images (and the actual task). The same HIT/assignment ID pair has also the `finished` action. This worker then goes on to see another assignment (new ID) and views the images (the `with pic` action) but does not submit (no `finished` action). This worker then comes back 7 minutes later to receive a new assignment (new ID) and yet again does not log any `finished` action. This is then repeated several times without a `finished` action. The question is: how many HITs did the worker submit excluding the first time HIT? 0 or 1?
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
