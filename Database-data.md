@@ -47,7 +47,7 @@ In case of image tagging the following actions have `other` field that is not `N
 ```
 This is unlike the prisoner where it seemed that the `submit` action was the one that contained the letter was the most reliable way of identifying actual submission (more reliable it seemed that the `finished` action that seemed to also have been triggered when worker sent the work but the work was not approved and the worker was not paid; for example because the letter was not the required length).
 
-There are 3,754 `finished` actions in study 9 that have `other` field empty.
+There are 3,754 `finished` actions in study 9 that have `other` field empty. There are 43,618 `finished' actions in study 9 that have `other` field non-empty. Could the first time HIT be responsible for `finished` submissions with empty `other` field? There are 4,467 unique `workerid`s in study 9 that are not NULL so there are more unique workers than `finished` actions without `other` field.
 
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
