@@ -35,6 +35,17 @@ For this extract I need the action `js log on user leaving` and `submits` becaus
     ),
 ```
 
+#### Actions
+In case of image tagging the following actions have `other` field that is not `NULL`:
+```SQL
+ accept
+ finished
+ with pic
+ js log on user leaving
+ display
+ wait
+```
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
