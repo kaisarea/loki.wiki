@@ -110,6 +110,8 @@ If we examine the content of the other field:
 
 we find that the only `finished` action in this set for this worker had empty `other` field. This makes us more likely to believe that this `finished` action in fact merely referred to the `first time` HIT. So, in conclusion, we are lead to belive that this worker had one `finished` action, two `first time` actions and no submit. The HIT ID on the first `finished` action was the same as the HIT ID on the `first time` action. What we also notice is that this individual does not have any `js log on user leaving` action despite the fact that this worker has seen the HIT without submitting. This intuition is confirmed by looking at data from another worker. This suggests the following strategy for the data extract. I can take all the HITs that have a finished action that has a non-NULL content in the `other` field. That way I can avoid having to do a difference between two sets (all HITs minus `first time` HITs which is what I did for the prisoner quality extract). 
 
+In the earlier data extract file `/home/econ/loki/data_extracts/quality_data_image_tagging.py` the parsing of the JSON data in the other `column` for image tags was done in Python. I will now transfer this functionality back into the SQL query. `work_limit` in conditions table in the JSON `other` column in study 9 is always 50, there is no variation so I will drop it from the SQL query.
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
