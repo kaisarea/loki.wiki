@@ -79,6 +79,37 @@ There are 3,754 `finished` actions in study 9 that have `other` field empty. The
 
 The above records from the study 9 illustrate some issues with the data. For example, we look up the `first hit` action and notice that under the same `HIT` ID and assignment ID we find the `with pic` action which is associated with worker seeing images (and the actual task). The same HIT/assignment ID pair has also the `finished` action. This worker then goes on to see another assignment (new ID) and views the images (the `with pic` action) but does not submit (no `finished` action). This worker then comes back 7 minutes later to receive a new assignment (new ID) and yet again does not log any `finished` action. This is then repeated several times without a `finished` action. The question is: how many HITs did the worker submit excluding the first time HIT? 0 or 1?
 
+If we examine the content of the other field:
+
+```SQL
+       workerid        |             hitid              |             assid              |         action         |        time         | other_content 
+-----------------------+--------------------------------+--------------------------------+------------------------+---------------------+---------------
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | accept                 | 2014-11-20 02:23:10 | present
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | display                | 2014-11-20 02:23:10 | present
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | first time             | 2014-11-20 02:23:10 | null
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | with pic               | 2014-11-20 02:23:10 | present
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | display                | 2014-11-20 02:23:23 | present
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | first time             | 2014-11-20 02:23:23 | null
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | finished               | 2014-11-20 02:23:23 | null
+ A0017268R9SKD8U2Y3F   | 3BC9H1KCYUCHOX7YZBR2CI4LHE6YWX | 34S6N1K2ZVJIDS34BZLE5RNNIM7LHV | accept                 | 2014-11-20 02:23:30 | present
+ A0017268R9SKD8U2Y3F   | 3BC9H1KCYUCHOX7YZBR2CI4LHE6YWX | 34S6N1K2ZVJIDS34BZLE5RNNIM7LHV | display                | 2014-11-20 02:23:30 | present
+ A0017268R9SKD8U2Y3F   | 3BC9H1KCYUCHOX7YZBR2CI4LHE6YWX | 34S6N1K2ZVJIDS34BZLE5RNNIM7LHV | with pic               | 2014-11-20 02:23:30 | present
+ A0017268R9SKD8U2Y3F   | 33TGB4G0LPH0WBDUZA0P6KQDBEVTXX | 3TYCR1GOTCJ44D3YHLRL5YRSECOZLZ | accept                 | 2014-11-20 02:30:03 | present
+ A0017268R9SKD8U2Y3F   | 33TGB4G0LPH0WBDUZA0P6KQDBEVTXX | 3TYCR1GOTCJ44D3YHLRL5YRSECOZLZ | display                | 2014-11-20 02:30:03 | present
+ A0017268R9SKD8U2Y3F   | 33TGB4G0LPH0WBDUZA0P6KQDBEVTXX | 3TYCR1GOTCJ44D3YHLRL5YRSECOZLZ | with pic               | 2014-11-20 02:30:03 | present
+ A0017268R9SKD8U2Y3F   | 3J6BHNX0U9SWHY933VZO7RCJQNFNKM | 3W2LOLRXLBFKIGZPM4L74VCEGXVRKU | with pic               | 2014-11-20 17:56:35 | present
+ A0017268R9SKD8U2Y3F   | 3J6BHNX0U9SWHY933VZO7RCJQNFNKM | 3W2LOLRXLBFKIGZPM4L74VCEGXVRKU | accept                 | 2014-11-20 17:56:35 | present
+ A0017268R9SKD8U2Y3F   | 3J6BHNX0U9SWHY933VZO7RCJQNFNKM | 3W2LOLRXLBFKIGZPM4L74VCEGXVRKU | display                | 2014-11-20 17:56:35 | present
+ A0017268R9SKD8U2Y3F   | 3G57RS03HH5XATZ7APXYDEQ3I5F52K | 3BWI6RSP7G97EXN0H4CY1J89VWL7EN | display                | 2014-11-23 02:36:43 | present
+ A0017268R9SKD8U2Y3F   | 3G57RS03HH5XATZ7APXYDEQ3I5F52K | 3BWI6RSP7G97EXN0H4CY1J89VWL7EN | with pic               | 2014-11-23 02:36:43 | present
+ A0017268R9SKD8U2Y3F   | 3G57RS03HH5XATZ7APXYDEQ3I5F52K | 3BWI6RSP7G97EXN0H4CY1J89VWL7EN | accept                 | 2014-11-23 02:36:43 | present
+ A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | accept                 | 2014-11-24 04:43:43 | present
+ A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | display                | 2014-11-24 04:43:43 | present
+ A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | with pic               | 2014-11-24 04:43:43 | present
+```
+
+we find that the only `finished` action in this set for this worker had empty `other` field. This makes us more likely to believe that this `finished` action in fact merely referred to the `first time` HIT.
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
