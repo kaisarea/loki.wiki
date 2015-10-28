@@ -47,7 +47,35 @@ In case of image tagging the following actions have `other` field that is not `N
 ```
 This is unlike the prisoner where it seemed that the `submit` action was the one that contained the letter was the most reliable way of identifying actual submission (more reliable it seemed that the `finished` action that seemed to also have been triggered when worker sent the work but the work was not approved and the worker was not paid; for example because the letter was not the required length).
 
-There are 3,754 `finished` actions in study 9 that have `other` field empty. There are 43,618 `finished' actions in study 9 that have `other` field non-empty. Could the first time HIT be responsible for `finished` submissions with empty `other` field? There are 4,467 unique `workerid`s in study 9 that are not NULL so there are more unique workers than `finished` actions without `other` field.
+There are 3,754 `finished` actions in study 9 that have `other` field empty. There are 43,618 `finished' actions in study 9 that have `other` field non-empty. Could the first time HIT be responsible for `finished` submissions with empty `other` field? There are 4,467 unique `workerid`s in study 9 that are not NULL so there are more unique workers than `finished` actions without `other` field. There are 3,884 unique workerids that finished a HIT. 3,903 is the number of unique workers who have the `first hit` action. 
+
+```SQL
+       workerid        |             hitid              |             assid              |         action         |        time         
+-----------------------+--------------------------------+--------------------------------+------------------------+---------------------
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | accept                 | 2014-11-20 02:23:10
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | display                | 2014-11-20 02:23:10
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | first time             | 2014-11-20 02:23:10
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | with pic               | 2014-11-20 02:23:10
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | display                | 2014-11-20 02:23:23
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | first time             | 2014-11-20 02:23:23
+ A0017268R9SKD8U2Y3F   | 3VZYA8PITOYQEJWTV2TKUQXOL4T50S | 3CFVK00FWLL2G3JNFGUA80YX98S6LG | finished               | 2014-11-20 02:23:23
+ A0017268R9SKD8U2Y3F   | 3BC9H1KCYUCHOX7YZBR2CI4LHE6YWX | 34S6N1K2ZVJIDS34BZLE5RNNIM7LHV | accept                 | 2014-11-20 02:23:30
+ A0017268R9SKD8U2Y3F   | 3BC9H1KCYUCHOX7YZBR2CI4LHE6YWX | 34S6N1K2ZVJIDS34BZLE5RNNIM7LHV | display                | 2014-11-20 02:23:30
+ A0017268R9SKD8U2Y3F   | 3BC9H1KCYUCHOX7YZBR2CI4LHE6YWX | 34S6N1K2ZVJIDS34BZLE5RNNIM7LHV | with pic               | 2014-11-20 02:23:30
+ A0017268R9SKD8U2Y3F   | 33TGB4G0LPH0WBDUZA0P6KQDBEVTXX | 3TYCR1GOTCJ44D3YHLRL5YRSECOZLZ | accept                 | 2014-11-20 02:30:03
+ A0017268R9SKD8U2Y3F   | 33TGB4G0LPH0WBDUZA0P6KQDBEVTXX | 3TYCR1GOTCJ44D3YHLRL5YRSECOZLZ | display                | 2014-11-20 02:30:03
+ A0017268R9SKD8U2Y3F   | 33TGB4G0LPH0WBDUZA0P6KQDBEVTXX | 3TYCR1GOTCJ44D3YHLRL5YRSECOZLZ | with pic               | 2014-11-20 02:30:03
+ A0017268R9SKD8U2Y3F   | 3J6BHNX0U9SWHY933VZO7RCJQNFNKM | 3W2LOLRXLBFKIGZPM4L74VCEGXVRKU | display                | 2014-11-20 17:56:35
+ A0017268R9SKD8U2Y3F   | 3J6BHNX0U9SWHY933VZO7RCJQNFNKM | 3W2LOLRXLBFKIGZPM4L74VCEGXVRKU | accept                 | 2014-11-20 17:56:35
+ A0017268R9SKD8U2Y3F   | 3J6BHNX0U9SWHY933VZO7RCJQNFNKM | 3W2LOLRXLBFKIGZPM4L74VCEGXVRKU | with pic               | 2014-11-20 17:56:35
+ A0017268R9SKD8U2Y3F   | 3G57RS03HH5XATZ7APXYDEQ3I5F52K | 3BWI6RSP7G97EXN0H4CY1J89VWL7EN | display                | 2014-11-23 02:36:43
+ A0017268R9SKD8U2Y3F   | 3G57RS03HH5XATZ7APXYDEQ3I5F52K | 3BWI6RSP7G97EXN0H4CY1J89VWL7EN | with pic               | 2014-11-23 02:36:43
+ A0017268R9SKD8U2Y3F   | 3G57RS03HH5XATZ7APXYDEQ3I5F52K | 3BWI6RSP7G97EXN0H4CY1J89VWL7EN | accept                 | 2014-11-23 02:36:43
+ A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | accept                 | 2014-11-24 04:43:43
+ A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | display                | 2014-11-24 04:43:43
+ A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | with pic               | 2014-11-24 04:43:43
+ A0017268R9SKD8U2Y3F   |                                 
+```
 
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
