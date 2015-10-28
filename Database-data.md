@@ -47,6 +47,8 @@ In case of image tagging the following actions have `other` field that is not `N
 ```
 This is unlike the prisoner where it seemed that the `submit` action was the one that contained the letter was the most reliable way of identifying actual submission (more reliable it seemed that the `finished` action that seemed to also have been triggered when worker sent the work but the work was not approved and the worker was not paid; for example because the letter was not the required length).
 
+There are 3,754 `finished` actions in study 9 that have `other` field empty.
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
