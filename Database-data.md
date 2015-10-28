@@ -108,7 +108,7 @@ If we examine the content of the other field:
  A0017268R9SKD8U2Y3F   | 3ZVPAMTJWN3CUA5C6BVQIJP0K7EGRZ | 3SKEMFQBZ35E0BKTNVF7DEH9QH98KP | with pic               | 2014-11-24 04:43:43 | present
 ```
 
-we find that the only `finished` action in this set for this worker had empty `other` field. This makes us more likely to believe that this `finished` action in fact merely referred to the `first time` HIT.
+we find that the only `finished` action in this set for this worker had empty `other` field. This makes us more likely to believe that this `finished` action in fact merely referred to the `first time` HIT. So, in conclusion, we are lead to belive that this worker had one `finished` action, two `first time` actions and no submit. The HIT ID on the first `finished` action was the same as the HIT ID on the `first time` action. What we also notice is that this individual does not have any `js log on user leaving` action despite the fact that this worker has seen the HIT without submitting. This intuition is confirmed by looking at data from another worker. This suggests the following strategy for the data extract. I can take all the HITs that have a finished action that has a non-NULL content in the `other` field. That way I can avoid having to do a difference between two sets (all HITs minus `first time` HITs which is what I did for the prisoner quality extract). 
 
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
