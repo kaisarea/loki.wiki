@@ -147,7 +147,7 @@ SELECT COUNT(*) FROM
     SELECT DISTINCT workerid, hitid, assid FROM actions WHERE study = 9 AND action = 'first time'
 ) drop_first_time_hits
 ;
-'''
+```
 
 The above query generates 96,307 observations. When we modify the query in the first part to take only finished HITs, however, the result changes to 43,618 (see below for the modified query).
 
