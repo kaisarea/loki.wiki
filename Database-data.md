@@ -112,6 +112,31 @@ we find that the only `finished` action in this set for this worker had empty `o
 
 In the earlier data extract file `/home/econ/loki/data_extracts/quality_data_image_tagging.py` the parsing of the JSON data in the other `column` for image tags was done in Python. I will now transfer this functionality back into the SQL query. `work_limit` in conditions table in the JSON `other` column in study 9 is always 50, there is no variation so I will drop it from the SQL query. Another puzzling aspect that was showing up in the prisoner data is the ability of some workers to skip over HITs without submitting and then viewing another one.
 
+It appears as if the workers in the experiment were in fact able to wait out a HIT with conditions they did not like (maybe on a different day as different phases had different conditions) as the following data shows:
+
+```SQL
+       workerid        | time_period | disagreeable |    image_tag_1     
+-----------------------+-------------+--------------+--------------------
+ A0017268R9SKD8U2Y3F   |           1 |           20 | 
+ A0017268R9SKD8U2Y3F   |           2 |           20 | 
+ A0017268R9SKD8U2Y3F   |           3 |           60 | 
+ A0017268R9SKD8U2Y3F   |           4 |            0 | 
+ A0017268R9SKD8U2Y3F   |           5 |           80 | 
+ A00191882MY7HMU9HDWM2 |           1 |            0 | "bike"
+ A00191882MY7HMU9HDWM2 |           2 |            0 | "hair"
+ A00191882MY7HMU9HDWM2 |           3 |            0 | "hungry"
+ A00191882MY7HMU9HDWM2 |           4 |           60 | 
+ A014297063OPPUEBTOLM  |           1 |            0 | "dessert"
+ A014570429HSF84C0QZCF |           1 |           20 | 
+ A014570429HSF84C0QZCF |           2 |           20 | 
+ A014570429HSF84C0QZCF |           3 |           60 | 
+ A07470353L7983ZPFPYV2 |           1 |           20 | 
+ A0784745QMLL9WSFGA6H  |           1 |           40 | "flowers"
+ A0784745QMLL9WSFGA6H  |           2 |           40 | 
+ A082691436IDCD0I07Z7X |           1 |           80 | 
+ A10075453GKWMB0SRB9SQ |           1 |           40 | 
+```
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
