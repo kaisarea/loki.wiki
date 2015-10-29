@@ -164,6 +164,23 @@ SELECT COUNT(*) FROM
 
 When the query is further modified to exclude `NULL` observations for the `workerid`, `hitid`, `assid` fields the results remain unchanged. So why does the diagnostic query generate fewer observations than the complete query? When I count the number of observations in the `ranked_hits` subquery I created the number is 55,606. Surprisingly enough, the `all_hits` subquery contains only 59,703. This is the one that is supposed to contain `first time` HITs as well.
 
+The following query shows all the actions in the study 9 and how many workers logged them:
+```SQL
+nail_utility=> select action, count(distinct workerid) from actions where study = 9 group by action;
+         action         | count 
+------------------------+-------
+ accept                 |  4462
+ display                |  4462
+ finished               |  3884
+ first time             |  3903
+ js log on user leaving |     8
+ preview                |     0
+ survey                 |  2222
+ wait                   |   533
+ with pic               |  4338
+ work quota reached     |   240
+```
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
