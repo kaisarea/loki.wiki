@@ -138,7 +138,7 @@ It appears as if the workers in the experiment were in fact able to wait out a H
 ```
 
 I am still having problems with too many observations. The latest data extract I put together outputs 58,836 observations. When I counted all the unique combinations of workerid, assid, and hitid, however, the result is 100,404. This number falls to 61,925, however, as soon as we discard observations with `NULL` values for `workerid`. This number falls further to 59,703 when the same precaution is taken to the `assid` and `hitid` fields. This number falls further to 55,606 after `first time` HITs are removed. 
-Does this suggest there are only around 4,000 first time HITs? For the purposes of this extract I have ruled out all the first time HITs so a figure around half of that number would make sense for the size of the dataset.
+Does this suggest there are only around 4,000 first time HITs? Indeed, another query shows there are 4,097 `first time` HITs. This would make sense if the `first time` action means the submission rather than the initiation of the `first time` HIT. This would also make sense given that we know their workerid at that point. This number should then be fairly close to the number of unique workerids in the dataset. A query for a number of unique workerids gives 4,467. This could mean that there are 370 workers who did not have to do first time bonus HIT because they have done onen of our experiments before. For the purposes of this extract I have ruled out all the first time HITs so a figure around half of that number would make sense for the size of the dataset.
 
 ```SQL
 SELECT COUNT(*) FROM
