@@ -139,6 +139,28 @@ It appears as if the workers in the experiment were in fact able to wait out a H
 
 I am still having problems with too many observations. The latest data extract I put together outputs 58,836 observations. When I counted all the unique combinations of workerid, assid, and hitid, however, the result is 100,404. For the purposes of this extract I have ruled out all the first time HITs so a figure around half of that number would make sense for the size of the dataset.
 
+```SQL
+SELECT COUNT(*) FROM
+(
+    SELECT DISTINCT workerid, hitid, assid FROM actions WHERE study = 9
+    EXCEPT
+    SELECT DISTINCT workerid, hitid, assid FROM actions WHERE study = 9 AND action = 'first time'
+) drop_first_time_hits
+;
+'''
+
+The above query generates 96,307 observations. When we modify the query in the first part to take only finished HITs, however, the result changes to 43,618 (see below for the modified query).
+
+```SQL
+SELECT COUNT(*) FROM
+(
+    SELECT DISTINCT workerid, hitid, assid FROM actions WHERE study = 9 AND action = 'finished'
+    EXCEPT
+    SELECT DISTINCT workerid, hitid, assid FROM actions WHERE study = 9 AND action = 'first time'
+) drop_first_time_hits
+;
+```
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
