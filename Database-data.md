@@ -168,7 +168,7 @@ letters, sometimes more than once. In which case I should probably take the last
 but also check whether the last submission was actually paid. The problem is we do not
 actually have records of payments so we don't know who got paid and who did not.
 We can take `with prisoner` action as an instance in which people have seen assignment.
-I am also under the impression that `finished' can be used for first time hit but submit
+I am also under the impression that `finished` can be used for first time hit but submit
 cannot which would make it an effective way of distinguishing the two. More and more
 I become convinced that the first hit does not include the `with prisoner` action
 and does include the `finished` action while the latter HITs include `submit` action
