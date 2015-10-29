@@ -161,6 +161,8 @@ SELECT COUNT(*) FROM
 ;
 ```
 
+When the query is further modified to exclude `NULL` observations for the `workerid`, `hitid`, `assid` fields the results remain unchanged. So why does the diagnostic query generate fewer observations than the complete query? When I count the number of observations in the `ranked_hits` subquery I created the number is 55,606. Surprisingly enough, the `all_hits` subquery contains only 59,703. This is the one that is supposed to contain `first time` HITs as well.
+
 ## Prisoner
 There are 8 different actions in study 5 (prisoner). The most common action is `display`. 
 When does this action get triggered? I should get into the code and investigate. 
