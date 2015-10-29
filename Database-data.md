@@ -137,7 +137,7 @@ It appears as if the workers in the experiment were in fact able to wait out a H
  A10075453GKWMB0SRB9SQ |           1 |           40 | 
 ```
 
-I am still having problems with too many observations. The latest data extract I put together outputs 58,836 observations. When I counted all the unique combinations of workerid, assid, and hitid, however, the result is 100,404. For the purposes of this extract I have ruled out all the first time HITs so a figure around half of that number would make sense for the size of the dataset.
+I am still having problems with too many observations. The latest data extract I put together outputs 58,836 observations. When I counted all the unique combinations of workerid, assid, and hitid, however, the result is 100,404. This number falls to 61,925, however, as soon as we discard observations with `NULL` values for `workerid`. For the purposes of this extract I have ruled out all the first time HITs so a figure around half of that number would make sense for the size of the dataset.
 
 ```SQL
 SELECT COUNT(*) FROM
