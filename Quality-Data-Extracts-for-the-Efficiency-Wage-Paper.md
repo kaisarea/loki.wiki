@@ -47,13 +47,11 @@ In case of image tagging the following actions have `other` field that is not `N
 This is unlike the prisoner where it seemed that the `submit` action was the one that contained the letter was the most reliable way of identifying actual submission (more reliable it seemed that the `finished` action that seemed to also have been triggered when worker sent the work but the work was not approved and the worker was not paid; for example because the letter was not the required length).
 
 #### First HIT Summary
-Colons can be used to align columns.
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Count        | Description           |
+| -------------|:---------------------:|
+| 4,467        | unique worker IDs     |
+| 4,097        | `first time` actions unique on `workerid`, `hitid` and `workerid` |
 
 #### How to identify the bonus first HITs? 
 The basic question here is between `first time` actions and `finish` actions with empty `other` field.
