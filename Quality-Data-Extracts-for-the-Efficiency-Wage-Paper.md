@@ -52,6 +52,9 @@ This is unlike the prisoner where it seemed that the `submit` action was the one
 | -------------|:---------------------:|
 | 4,467        | unique worker IDs     |
 | 4,097        | `first time` actions unique on `workerid`, `hitid` and `workerid` |
+| 3,753 | unique `finished` actions with empty `other` field |
+| 3,884 | unique workers with `finished` action |
+| 3,903 | unique workers with `first time` action |
 
 #### How to identify the bonus first HITs? 
 The basic question here is between `first time` actions and `finish` actions with empty `other` field.
